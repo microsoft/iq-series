@@ -77,6 +77,8 @@ The [**Foundry IQ Cookbook**](./foundry-iq-cookbook.ipynb) walks you through bui
 
 > **Running in GitHub Codespaces?** The devcontainer already installs all dependencies and the VS Code Jupyter extension automatically. Just open the `.ipynb` file directly in the VS Code editor — no need to install or launch a standalone Jupyter server. The notebook renders and runs natively inside VS Code.
 
+> **Stuck?** For Python environment, notebook kernel, and sign-in issues, see [Troubleshooting](../../README.md#4-troubleshooting).
+
 ## Additional Resources
 
 - [Episode 2 README](../README.md)
