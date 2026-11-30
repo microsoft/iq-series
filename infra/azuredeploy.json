@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.46.1.21595",
-      "templateHash": "17820852174177056767"
+      "templateHash": "15215949170588046127"
     }
   },
   "parameters": {
@@ -142,7 +142,8 @@
       "cognitiveServicesUser": "a97b65f3-24c7-4388-baec-2e87135dc908",
       "cognitiveServicesContributor": "25fbc0a9-bd7c-42a3-aa1a-3b75d497ee68",
       "cognitiveServicesOpenAIUser": "5e0bd9bd-7b93-4f28-af87-19fc36ad61bd",
-      "storageBlobDataContributor": "ba92f5b4-2d11-453d-a403-e96b0029c9fe"
+      "storageBlobDataContributor": "ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+      "foundryUser": "53ca6127-db72-4b80-b1b0-d745d6d5456d"
     }
   },
   "resources": [
@@ -473,6 +474,20 @@
         "principalId": "[parameters('userObjectId')]",
         "principalType": "User",
         "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('roles').cognitiveServicesContributor)]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.CognitiveServices/accounts', variables('names').aiServices)]"
+      ]
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "scope": "[resourceId('Microsoft.CognitiveServices/accounts', variables('names').aiServices)]",
+      "name": "[guid(resourceGroup().id, variables('names').aiServices, parameters('userObjectId'), variables('roles').foundryUser)]",
+      "properties": {
+        "principalId": "[parameters('userObjectId')]",
+        "principalType": "User",
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('roles').foundryUser)]"
       },
       "dependsOn": [
         "[resourceId('Microsoft.CognitiveServices/accounts', variables('names').aiServices)]"

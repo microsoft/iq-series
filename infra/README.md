@@ -42,7 +42,7 @@ AZURE_AI_SEARCH_CONNECTION_NAME=<searchConnectionName output>
 | **Azure AI Services** | Foundry resource with project management enabled |
 | **Foundry Project** | Project for running the IQ Series cookbooks |
 | **AI Search Connection** | Connects the Foundry project to your AI Search service |
-| **RBAC Role Assignments** | Proper permissions for your user + service-to-service access |
+| **RBAC Role Assignments** | Proper permissions for your user (including **Foundry User** on the AI Services account, required to create and run agents) + service-to-service access |
 | **Container Apps environment + seeding app** | Keyless automatic setup, readiness checks, and scale-to-zero (when `seedData=true`) |
 
 ## 📋 Prerequisites

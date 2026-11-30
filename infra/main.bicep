@@ -80,6 +80,7 @@ var roles = {
   cognitiveServicesContributor: '25fbc0a9-bd7c-42a3-aa1a-3b75d497ee68'
   cognitiveServicesOpenAIUser: '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd'
   storageBlobDataContributor: 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'
+  foundryUser: '53ca6127-db72-4b80-b1b0-d745d6d5456d'
 }
 
 // ===============================================
@@ -408,6 +409,18 @@ resource userRole_aiServicesContributor 'Microsoft.Authorization/roleAssignments
     principalId: userObjectId
     principalType: 'User'
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roles.cognitiveServicesContributor)
+  }
+}
+
+// Foundry User (AI Services / Foundry) — Cognitive Services Contributor is
+// control-plane only; creating and running agents requires data-plane actions.
+resource userRole_aiServicesFoundryUser 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(resourceGroup().id, aiServices.name, userObjectId, roles.foundryUser)
+  scope: aiServices
+  properties: {
+    principalId: userObjectId
+    principalType: 'User'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roles.foundryUser)
   }
 }
 

@@ -22,7 +22,7 @@ This repository is **The IQ Series** — a hands-on learning series for Microsof
 - **Azure OpenAI** — Hosts embedding (`text-embedding-3-large`) and chat (`gpt-5.4-mini`) model deployments
 - **Azure AI Services (Foundry)** — The parent resource for Foundry projects
 - **Foundry Project** — Hosts agents and connections
-- **RBAC Roles** — Search Service Contributor, Search Index Data Contributor, Search Index Data Reader, Cognitive Services User
+- **RBAC Roles** — Search Service Contributor, Search Index Data Contributor, Search Index Data Reader, Cognitive Services User, Foundry User
 
 ## SDK & API Patterns
 
