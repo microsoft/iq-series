@@ -2,7 +2,7 @@ name: 'Work IQ Badge Request'
 description: "Submit this issue to acknowledge completion of all 3 Work IQ episode labs."
 title: "<First Name Last Name> Work IQ Badge Request"
 labels:
-  - work-iq-badge
+  - Work IQ - Badge Request
 body:
   - type: markdown
     attributes:
@@ -24,8 +24,9 @@ body:
         ### Episode completion proof
 
         For each episode: fork the repo and run all the labs. Paste the direct link to your forked repo. Screenshots must show:
-          - Lab 01: Anonymized output of the REST API request in Graph Explorer
-          - Lab 02: A screenshot of the A2A inspector with anonymized data
+          - Lab 01: Anonymized response from the Work IQ REST API chat request (PowerShell or curl)
+          - Lab 02: A screenshot of the A2A Inspector with anonymized data
+          - Lab 03: A screenshot of the MCP Inspector showing the anonymized response of the `ask` tool
 
   - type: textarea
     id: repo_fork
@@ -39,9 +40,9 @@ body:
   - type: checkboxes
     attributes:
       label: "Ep 1 — Data, context, and tools at scale"
-      description: Please upload a screenshot of the anonymized output of the REST API request in Graph Explorer.
+      description: Please upload a screenshot of the anonymized response from the Work IQ REST API chat request.
       options:
-        - label: I verify that I have uploaded a screenshot of my Episode 1 lab output with the anonymized output of the REST API request in Graph Explorer.
+        - label: I verify that I have uploaded a screenshot of my Episode 1 lab output with the anonymized response from the Work IQ REST API chat request.
           required: true
 
   - type: textarea
@@ -55,15 +56,31 @@ body:
   - type: checkboxes
     attributes:
       label: "Ep 2 — A2A for Context-Aware, Agentic Experiences"
-      description: Please upload a screenshot of the A2A inspector with anonymized data.
+      description: Please upload a screenshot of the A2A Inspector with anonymized data.
       options:
-        - label: I verify that I have uploaded a screenshot of the A2A inspector with anonymized data.
+        - label: I verify that I have uploaded a screenshot of the A2A Inspector with anonymized data.
           required: true
 
   - type: textarea
     id: ep2_screenshot
     attributes:
       label: "Ep 2 — final output screenshot"
+      placeholder: "Drag and drop screenshot here"
+    validations:
+      required: true
+
+  - type: checkboxes
+    attributes:
+      label: "Ep 3 — Tooling with MCP & Copilot CLI"
+      description: Please upload a screenshot of the MCP Inspector showing the anonymized response of the `ask` tool.
+      options:
+        - label: I verify that I have uploaded a screenshot of the MCP Inspector showing the anonymized response of the `ask` tool.
+          required: true
+
+  - type: textarea
+    id: ep3_screenshot
+    attributes:
+      label: "Ep 3 — final output screenshot"
       placeholder: "Drag and drop screenshot here"
     validations:
       required: true
