@@ -69,6 +69,8 @@ The [**Foundry IQ Cookbook**](./foundry-iq-cookbook.ipynb) walks you through Fou
 3. Create a `.env` file with your endpoint values (see above)
 4. Open `foundry-iq-cookbook.ipynb` in VS Code and run the cells
 
+> **Stuck?** For Python environment, notebook kernel, and sign-in issues, see [Troubleshooting](../../README.md#4-troubleshooting).
+
 ### Learn with Copilot
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://aka.ms/iq-series/learnwithcopilot)
