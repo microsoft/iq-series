@@ -28,10 +28,13 @@ workiq accept-eula
 Now run the following command to start the A2A Server mode:
 
 ```
-workiq a2aserver
+workiq dev a2aserver
 ```
 
-You can see a message informing you that the "Work IQ A2A Server started at http://localhost:5100".
+> [!NOTE]
+> Starting with Work IQ CLI 1.0, the A2A server command moved under the `dev` command group. If you see an error saying `a2aserver` is not recognized, update the Work IQ CLI (`npm install -g @microsoft/workiq@latest`) and use `workiq dev a2aserver`. Run `workiq dev a2aserver --help` to see options such as `--port`.
+
+You can see a message informing you that the "Work IQ A2A Server started on http://localhost:5100".
 There is also a message like "Agent card available at: http://localhost:5100/.well-known/agent-card.json".
 Copy the URL of the agent card into your clipboard.
 
@@ -76,7 +79,7 @@ The agent card looks like the following JSON.
         "Summarize my recent emails from my manager",
         "Find documents about the quarterly report"
       ],
-      "id": "ask_work_iq",
+      "id": "ask",
       "inputModes": [
         "text/plain"
       ],
@@ -91,6 +94,13 @@ The agent card looks like the following JSON.
         "meetings",
         "files"
       ]
+    }
+  ],
+  "supportedInterfaces": [
+    {
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0",
+      "url": "http://localhost:5100/"
     }
   ],
   "supportsAuthenticatedExtendedCard": false,
