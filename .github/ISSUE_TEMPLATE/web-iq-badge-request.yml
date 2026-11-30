@@ -2,7 +2,7 @@ name: 'Web IQ Badge Request'
 description: "Submit this issue to acknowledge completion of the Web IQ cookbook."
 title: "<First Name Last Name> Web IQ Badge Request"
 labels:
-  - web-iq-badge
+  - Web IQ - Badge Request
 body:
   - type: markdown
     attributes:
