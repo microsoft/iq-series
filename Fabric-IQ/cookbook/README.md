@@ -1,15 +1,14 @@
-# Fabric IQ Cookbook: Ontology gen 2 to a grounded knowledge base
+# Fabric IQ Cookbook: Query an ontology and a data agent through MCP
 
 This folder contains the hands-on cookbook for Fabric IQ in The IQ Series.
 
 ## 📋 Prerequisites
 
-- **Azure Subscription** with permissions to create resources and assign roles
-- **Microsoft Fabric workspace** in the same Microsoft Entra ID tenant as your Azure AI Search service, on a capacity that meets the [ontology tenant settings](https://learn.microsoft.com/fabric/iq/ontology/overview-tenant-settings)
-- **Azure CLI** installed and configured ([Install guide](https://learn.microsoft.com/cli/azure/install-azure-cli))
+- **Microsoft Fabric workspace** on a paid Fabric capacity (F2 or higher), with the [ontology tenant settings](https://learn.microsoft.com/fabric/iq/ontology/overview-tenant-settings) and [Fabric data agent tenant settings](https://learn.microsoft.com/fabric/data-science/data-agent-tenant-settings) enabled
+- **Azure CLI** installed ([Install guide](https://learn.microsoft.com/cli/azure/install-azure-cli))
 - **Python 3.10+** installed
 
-## 🚀 Provision the lakehouse and ontology
+## 🚀 Provision the lakehouse, ontology, and data agent
 
 See the [Fabric-IQ README](../README.md) for full setup steps. In short, from the repo root:
 
@@ -18,43 +17,50 @@ pip install -r Fabric-IQ/cookbook/requirements.txt
 az login
 python infra/scripts/create-fabric-iq-lakehouse.py
 python infra/scripts/create-fabric-iq-ontology.py
+python infra/scripts/create-fabric-iq-data-agent.py
 ```
 
 ## ⚙️ Environment variables
 
-Create a `.env` file **in this folder** (`Fabric-IQ/cookbook/.env`). If you've already deployed the shared AI Search + Azure OpenAI resources for another part of the series, reuse those values:
+The setup scripts write everything the notebook needs to the **repo-root** `.env`. The notebook finds that file automatically:
 
 ```env
-SEARCH_ENDPOINT=https://<your-search-service>.search.windows.net
-AOAI_ENDPOINT=https://<your-openai-resource>.openai.azure.com
-AOAI_GPT_MODEL=gpt-5.4-mini
-AOAI_GPT_DEPLOYMENT=gpt-5.4-mini
-AZURE_TENANT_ID=<your-tenant-id>
 FABRIC_WORKSPACE_ID=<your-fabric-workspace-id>
-FABRIC_ONTOLOGY_ID=<written automatically by create-fabric-iq-ontology.py>
+FABRIC_ONTOLOGY_ID=<written by create-fabric-iq-ontology.py>
+FABRIC_ONTOLOGY_MCP_URL=<written by create-fabric-iq-ontology.py>
+FABRIC_DATA_AGENT_MCP_URL=<written by create-fabric-iq-data-agent.py>
 ```
-
-`FABRIC_ONTOLOGY_ID` is written to the repo-root `.env` by `create-fabric-iq-ontology.py`. Copy it (and the other values) into this folder's `.env`.
 
 ## 📓 Cookbook notebook
 
-The [**Fabric IQ cookbook**](./fabric-iq-ontology-to-knowledge-base.ipynb) walks through:
+The [**Fabric IQ cookbook**](./fabric-iq-ontology-and-data-agent.ipynb) walks through:
 
 1. Inspecting a deployed gen 2 (TMDL) ontology definition: entities, properties, and entity relationships
 2. Using the Ontology Agent in the Fabric portal to build or evolve an ontology conversationally
-3. Creating a Fabric Ontology knowledge source and a Foundry IQ knowledge base
-4. Querying the knowledge base with a delegated user token and reviewing `fabricOntology` references
+3. Querying the ontology through its MCP endpoint with the `ask_ontology` tool
+4. Querying a published Fabric data agent through its MCP endpoint, and opening the deep link to see the query it ran
 
 ### Quick start
 
 1. Install dependencies: `pip install -r requirements.txt`
 2. Sign in to Azure: run `az login` in a terminal
-3. Create a `.env` file with the values above
-4. Open `fabric-iq-ontology-to-knowledge-base.ipynb` in VS Code and run the cells
+3. Run the three setup scripts above
+4. Open `fabric-iq-ontology-and-data-agent.ipynb` in VS Code and run the cells
+
+## 🤖 Use Fabric IQ from GitHub Copilot
+
+Both endpoints are standard MCP servers that sign you in with your Microsoft Entra account, so they don't need API keys or headers. To use the data agent from GitHub Copilot in VS Code:
+
+1. Open the Command Palette and run **MCP: Add Server**.
+2. Select **HTTP**, then paste the `FABRIC_DATA_AGENT_MCP_URL` value from `.env`.
+3. Name the server `fabric-iq-data-agent`, then sign in when VS Code prompts you.
+4. In Copilot Chat, ask: *"Which robots use a component from the supplier of RBT-2004's drive motor?"*
+
+Use `FABRIC_ONTOLOGY_MCP_URL` the same way to add the ontology's `ask_ontology` tool.
 
 ## Additional resources
 
 - [Fabric-IQ README](../README.md)
 - [Fabric ontology overview](https://learn.microsoft.com/fabric/iq/ontology/overview)
 - [Use the Ontology Agent (preview)](https://learn.microsoft.com/fabric/iq/ontology/how-to-use-ontology-agent)
-- [Create a Fabric Ontology knowledge source](https://learn.microsoft.com/azure/search/agentic-knowledge-source-how-to-fabric-ontology)
+- [Fabric data agent concepts](https://learn.microsoft.com/fabric/data-science/concept-data-agent)

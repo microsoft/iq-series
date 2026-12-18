@@ -9,17 +9,15 @@ ontology by create-fabric-iq-ontology.py.
 
 import argparse
 import io
-import json
 import os
 import time
 import warnings
 from pathlib import Path
-from typing import Any
 
 import pyarrow as pa
 import pyarrow.parquet as pq
 from azure.core.credentials import TokenCredential
-from azure.identity import AzureDeveloperCliCredential, DefaultAzureCredential
+from azure.identity import DefaultAzureCredential
 from azure.storage.filedatalake import DataLakeServiceClient
 from dotenv import load_dotenv, set_key
 
@@ -45,13 +43,6 @@ def require_env(name: str) -> str:
     if not value:
         raise RuntimeError(f"{name} is required for Fabric deployment.")
     return value
-
-
-def create_credential(tenant_id: str) -> TokenCredential:
-    """Use a service principal when configured, otherwise azd/az login."""
-    if os.getenv("AZURE_CLIENT_ID") and os.getenv("AZURE_CLIENT_SECRET"):
-        return DefaultAzureCredential()
-    return AzureDeveloperCliCredential(tenant_id=tenant_id)
 
 
 # Deterministic sample fleet data. Keep this small and legible: the goal is
@@ -269,9 +260,8 @@ def create_lakehouse(client: FabricClient, workspace_id: str):
 def deploy() -> None:
     """Create or reuse the lakehouse and overwrite all fleet tables."""
     load_dotenv(ENV_PATH, override=False)
-    tenant_id = os.getenv("FABRIC_TENANT_ID") or require_env("AZURE_TENANT_ID")
     workspace_id = require_env("FABRIC_WORKSPACE_ID")
-    credential = create_credential(tenant_id)
+    credential = DefaultAzureCredential()
     tables = build_tables()
     try:
         client = FabricClient(credential)

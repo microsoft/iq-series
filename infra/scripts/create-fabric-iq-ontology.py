@@ -15,9 +15,8 @@ import uuid
 import warnings
 from pathlib import Path
 
-from azure.core.credentials import TokenCredential
 from azure.core.exceptions import ResourceExistsError
-from azure.identity import AzureDeveloperCliCredential, DefaultAzureCredential
+from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv, set_key
 
 warnings.filterwarnings("ignore", category=SyntaxWarning, module=r"microsoft_fabric_api\..*")
@@ -53,13 +52,6 @@ def require_env(name: str) -> str:
     if not value:
         raise RuntimeError(f"{name} is required for Fabric deployment.")
     return value
-
-
-def create_credential(tenant_id: str) -> TokenCredential:
-    """Use a service principal when configured, otherwise azd/az login."""
-    if os.getenv("AZURE_CLIENT_ID") and os.getenv("AZURE_CLIENT_SECRET"):
-        return DefaultAzureCredential()
-    return AzureDeveloperCliCredential(tenant_id=tenant_id)
 
 
 # Lakehouse tables and their columns (TMDL data types).
@@ -379,9 +371,8 @@ def run_fabric_operation(operation) -> None:
 def deploy() -> None:
     """Create or update the ontology in an existing Fabric workspace."""
     load_dotenv(ENV_PATH, override=False)
-    tenant_id = os.getenv("FABRIC_TENANT_ID") or require_env("AZURE_TENANT_ID")
     workspace_id = require_env("FABRIC_WORKSPACE_ID")
-    credential = create_credential(tenant_id)
+    credential = DefaultAzureCredential()
     try:
         client = FabricClient(credential)
         lakehouse = find_lakehouse(client, workspace_id)

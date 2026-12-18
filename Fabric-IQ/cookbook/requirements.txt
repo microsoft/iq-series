@@ -1,8 +1,9 @@
-aiohttp>=3.13.5
 azure-identity==1.25.3
-azure-search-documents==12.1.0b2
 azure-storage-file-datalake>=12.16.0
+httpx==0.28.1
 ipykernel==7.2.0
-microsoft-fabric-api>=0.1.0b20,<0.2
+mcp==1.30.0
+microsoft-fabric-api==0.1.0b27
 pyarrow>=17.0.0
 python-dotenv==1.2.2
+rich==15.0.0
