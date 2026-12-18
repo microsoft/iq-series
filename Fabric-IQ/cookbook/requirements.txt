@@ -1,0 +1,9 @@
+azure-identity==1.25.3
+azure-storage-file-datalake>=12.16.0
+httpx==0.28.1
+ipykernel==7.2.0
+mcp==1.30.0
+microsoft-fabric-api==0.1.0b27
+pyarrow>=17.0.0
+python-dotenv==1.2.2
+rich==15.0.0
